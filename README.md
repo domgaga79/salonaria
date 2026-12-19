@@ -1,5 +1,7 @@
 # Salonaria Express
 
+[![PHP 8.4 — sintaxe](https://github.com/domgaga79/salonaria/actions/workflows/php-lint.yml/badge.svg)](https://github.com/domgaga79/salonaria/actions/workflows/php-lint.yml)
+
 **Site do projeto:** [salonaria.bacuridigital.com](https://salonaria.bacuridigital.com) · [Catálogo Bacuri Digital](https://github.com/domgaga79/bacuri-sistemas)
 
 > **Escopo deste repositório:** importação inicial parcial do código-fonte. A estrutura SQL foi extraída sem dados de produção; credenciais, dados pessoais e dependências adicionais não acompanham a publicação. A instalação completa ainda precisa ser validada.
@@ -43,3 +45,7 @@ Sistema Bacuri Digital para controle de salão, barbearia, esmalteria, estética
 ## Observação
 
 Esta é uma base funcional inicial para evoluir como produto Bacuri. Ela já está organizada para receber recursos como WhatsApp, planos SaaS, assinatura, agenda pública, lembretes e painel do cliente.
+
+## Validação automatizada
+
+O GitHub Actions verifica a sintaxe dos arquivos PHP versionados com PHP 8.4. Essa checagem não executa a aplicação, não acessa banco de dados e não realiza deploy. A instalação e os fluxos de negócio precisam de homologação separada.
