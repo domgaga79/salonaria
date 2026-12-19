@@ -78,8 +78,18 @@ Capturas reais geradas em homologação isolada, com registros inteiramente fict
 
 ![Catálogo de serviços — salonaria](docs/screenshots/servicos.jpg)
 
+### Agenda de atendimentos
+
+![Agenda de atendimentos — salonaria](docs/screenshots/agenda.jpg)
+
+### Gestão de atendimentos
+
+![Gestão de atendimentos — salonaria](docs/screenshots/atendimentos.jpg)
+
 ### Acesso de demonstração
 
 ![Acesso de demonstração — salonaria](docs/screenshots/login.jpg)
 
 [Execução que gerou as capturas](https://github.com/domgaga79/salonaria/actions/runs/50483243431).
+
+[Execução das telas operacionais](https://github.com/domgaga79/salonaria/actions/runs/50483927648).
