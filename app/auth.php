@@ -67,6 +67,7 @@ function login_attempt(string $email, string $password): bool
         return false;
     }
 
+    session_regenerate_id(true);
     $_SESSION['user'] = [
         'id' => (int)$user['id'],
         'empresa_id' => (int)$user['empresa_id'],

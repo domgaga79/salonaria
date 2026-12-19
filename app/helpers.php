@@ -108,7 +108,7 @@ function csrf_field(): string
 function csrf_check(): void
 {
     $posted = $_POST['csrf_token'] ?? '';
-    $valid = is_string($posted) && hash_equals($_SESSION['csrf_token'] ?? '', $posted);
+    $valid = is_string($posted) && !empty($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'] ?? '', $posted);
     if (!$valid) {
         http_response_code(419);
         exit('Sessão expirada ou token inválido. Volte e tente novamente.');

@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?= csrf_field() ?>
             <div class="form-row">
                 <label for="email">E-mail</label>
-                <input id="email" type="email" name="email" autocomplete="email" value="<?= e($_POST['email'] ?? 'admin@bacuridigital.com') ?>" required>
+                <input id="email" type="email" name="email" autocomplete="email" value="<?= e($_POST['email'] ?? '') ?>" required>
             </div>
             <div class="form-row">
                 <label for="senha">Senha</label>
@@ -59,10 +59,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
             <button class="btn btn-primary btn-block" type="submit">Entrar no sistema</button>
         </form>
-
-        <p style="color:var(--muted); margin-top:18px; font-size:.9rem;">
-            Acesso inicial: <strong>admin@bacuridigital.com</strong> / <strong>123456</strong>
-        </p>
     </main>
 </body>
 </html>
