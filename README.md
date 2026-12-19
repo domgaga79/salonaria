@@ -1,5 +1,9 @@
 # Salonaria Express
 
+**Site do projeto:** [salonaria.bacuridigital.com](https://salonaria.bacuridigital.com) · [Catálogo Bacuri Digital](https://github.com/domgaga79/bacuri-sistemas)
+
+> **Escopo deste repositório:** importação inicial parcial do código-fonte. A estrutura SQL foi extraída sem dados de produção; credenciais, dados pessoais e dependências adicionais não acompanham a publicação. A instalação completa ainda precisa ser validada.
+
 Sistema Bacuri Digital para controle de salão, barbearia, esmalteria, estética e serviços de beleza.
 
 ## Stack
@@ -9,49 +13,13 @@ Sistema Bacuri Digital para controle de salão, barbearia, esmalteria, estética
 - HTML, CSS e JavaScript puro
 - Layout mobile-first
 
-## Instalação rápida
+## Instalação no ambiente de teste
 
-1. Crie o banco de dados, por exemplo:
-
-```sql
-CREATE DATABASE bacuridi_salonaria CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
-
-2. Importe o arquivo:
-
-```text
-sql/salonaria_schema.sql
-```
-
-3. Edite o arquivo:
-
-```text
-app/config.php
-```
-
-Altere os dados de conexão:
-
-```php
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'bacuridi_salonaria');
-define('DB_USER', 'seu_usuario');
-define('DB_PASS', 'sua_senha');
-```
-
-4. Acesse:
-
-```text
-/public/login.php
-```
-
-Usuário inicial:
-
-```text
-E-mail: admin@bacuridigital.com
-Senha: 123456
-```
-
-Troque a senha após o primeiro acesso.
+1. Prepare um ambiente PHP e MySQL/MariaDB compatível com os requisitos do projeto.
+2. Crie um banco vazio exclusivamente para teste e revise [database/schema.sql](database/schema.sql) antes de importá-lo. O arquivo contém estrutura selecionada; ajustes e dados iniciais podem ser necessários.
+3. Copie `app/config.example.php` para `app/config.php` e configure as credenciais localmente. Não comite o arquivo de configuração real.
+4. Configure a raiz pública conforme a estrutura da aplicação e valide autenticação, permissões e os módulos antes de qualquer implantação.
+5. Crie os usuários iniciais por um procedimento administrativo seguro; não reutilize credenciais de demonstração.
 
 ## Módulos incluídos nesta versão
 
