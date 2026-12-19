@@ -1,4 +1,8 @@
 <?php
+// Credenciais publicas de exemplo: somente no ambiente de demonstracao.
+$bacuriDemo = getenv('BACURI_DEMO') === '1';
+$demoEmail = $bacuriDemo ? 'admin@bacuridigital.com' : '';
+$demoPass = $bacuriDemo ? '123456' : '';
 require __DIR__ . '/../app/init.php';
 
 if (current_user()) {
@@ -51,14 +55,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?= csrf_field() ?>
             <div class="form-row">
                 <label for="email">E-mail</label>
-                <input id="email" type="email" name="email" autocomplete="email" value="<?= e($_POST['email'] ?? '') ?>" required>
+                <input id="email" type="email" name="email" autocomplete="email" value="<?= e($_POST['email'] ?? $demoEmail) ?>" required>
             </div>
             <div class="form-row">
                 <label for="senha">Senha</label>
-                <input id="senha" type="password" name="senha" autocomplete="current-password" required>
+                <input id="senha" type="password" name="senha" autocomplete="current-password" required value="<?= htmlspecialchars($demoPass, ENT_QUOTES, 'UTF-8') ?>">
             </div>
             <button class="btn btn-primary btn-block" type="submit">Entrar no sistema</button>
-        </form>
+                <?php if ($bacuriDemo): ?>
+            <div style="margin-top:16px;font-size:.85rem;line-height:1.5" role="note">
+                <strong>Acesso de demonstração</strong><br>
+                E-mail: <code><?= htmlspecialchars($demoEmail, ENT_QUOTES, 'UTF-8') ?></code><br>
+                Senha: <code><?= htmlspecialchars($demoPass, ENT_QUOTES, 'UTF-8') ?></code>
+            </div>
+        <?php endif; ?>
+    </form>
     </main>
 </body>
 </html>
