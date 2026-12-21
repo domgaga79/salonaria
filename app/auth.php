@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 function current_user(): ?array
 {
-    return $_SESSION['user'] ?? null;
+    $user = $_SESSION['user'] ?? null;
+    if ($user && ($user['email'] ?? '') === 'demo@salonaria.example') $user['perfil'] = 'demo';
+    return $user;
 }
 
 function is_logged_in(): bool
@@ -14,8 +16,12 @@ function is_logged_in(): bool
 
 function require_login(): void
 {
+    salonaria_demo_guard();
     if (!is_logged_in()) {
         redirect('login.php');
+    }
+    if ((current_user()['perfil'] ?? '') === 'demo' && (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET' || !in_array(basename($_SERVER['SCRIPT_NAME'] ?? ''), ['dashboard.php','clientes.php','profissionais.php','servicos.php','produtos.php','agenda.php','atendimentos.php','atendimento_ver.php','caixa.php','relatorios.php','imprimir_fechamento.php'], true))) {
+        http_response_code(403); exit('Demonstração: somente consulta.');
     }
 }
 
@@ -38,6 +44,7 @@ function user_can(string $permission): bool
 
     $matrix = [
         'admin' => ['*'],
+        'demo' => ['dashboard','clientes','profissionais_view','servicos_view','produtos_view','agenda_view','atendimentos_view','caixa','relatorios_view'],
         'recepcao' => ['dashboard', 'clientes', 'profissionais_view', 'servicos_view', 'produtos_view', 'agenda', 'atendimentos'],
         'profissional' => ['dashboard', 'agenda', 'atendimentos_view'],
         'caixa' => ['dashboard', 'clientes', 'agenda_view', 'atendimentos', 'caixa', 'relatorios_view'],
@@ -121,4 +128,36 @@ function caixa_aberto(?int $empresaId = null): ?array
 {
     $empresaId = $empresaId ?: current_empresa_id();
     return db_one('SELECT * FROM caixas WHERE empresa_id = ? AND status = "aberto" ORDER BY id DESC LIMIT 1', [$empresaId]);
+}
+
+function demo_login(): bool {
+    $u = db_one("SELECT u.id,u.empresa_id,u.nome,u.email,e.nome empresa_nome FROM usuarios u JOIN empresas e ON e.id=u.empresa_id WHERE u.email=? AND u.empresa_id=1 AND u.perfil='recepcao' AND u.ativo=1 AND e.ativo=1", ['demo@salonaria.example']);
+    if (!$u) return false;
+    session_regenerate_id(true);
+    $_SESSION['user'] = $u + ['perfil'=>'demo'];
+    return true;
+}
+
+
+// DEMO_READONLY_V1
+function salonaria_demo_guard(): void
+{
+    $u = current_user();
+
+    if (!$u || ($u['perfil'] ?? '') !== 'demo') return;
+
+    if ((int)$u['empresa_id'] !== 1 ||
+        strtolower((string)$u['email']) !== 'demo@salonaria.example') {
+        http_response_code(403);
+        exit('Sessao demonstrativa invalida.');
+    }
+
+    try {
+        if (db()->exec('SET SESSION TRANSACTION READ ONLY') === false) {
+            throw new RuntimeException('Readonly indisponivel');
+        }
+    } catch (Throwable $e) {
+        http_response_code(503);
+        exit('Demonstracao temporariamente indisponivel.');
+    }
 }
