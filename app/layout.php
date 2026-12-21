@@ -20,16 +20,18 @@ function render_header(string $title, string $section = ''): void
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title><?= e($title) ?> · <?= e(APP_NAME) ?></title>
-    <meta name="theme-color" content="#101014">
+    <meta name="theme-color" content="#070b14">
     <meta name="description" content="<?= e(APP_NAME) ?> - controle de salão, barbearia, agenda, caixa e comissões.">
     <meta property="og:title" content="<?= e($title) ?> · <?= e(APP_NAME) ?>">
     <meta property="og:description" content="Controle de salão, barbearia, agenda, caixa e comissões.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="<?= e(asset('https://salonaria.bacuridigital.com/assets/img/og-salonaria.png')) ?>?v=<?= e(APP_VERSION) ?>">
-    <link rel="icon" type="image/svg+xml" href="<?= e(asset('assets/img/favicon.svg')) ?>?v=<?= e(APP_VERSION) ?>">
-    <link rel="icon" type="image/png" sizes="32x32" href="<?= e(asset('assets/img/favicon-32.png')) ?>?v=<?= e(APP_VERSION) ?>">
-    <link rel="apple-touch-icon" href="<?= e(asset('assets/img/apple-touch-icon.png')) ?>?v=<?= e(APP_VERSION) ?>">
-    <link rel="stylesheet" href="<?= e(asset('assets/css/app.css')) ?>?v=<?= e(APP_VERSION) ?>">
+    <meta property="og:image" content="<?= e(asset('https://salonaria.bacuridigital.com/assets/img/og-salonaria.png')) ?>?v=<?= e(APP_VERSION) ?>-visual1">
+    <link rel="icon" type="image/svg+xml" href="<?= e(asset('assets/img/favicon.svg')) ?>?v=<?= e(APP_VERSION) ?>-visual1">
+    <link rel="icon" type="image/png" sizes="32x32" href="<?= e(asset('assets/img/favicon-32.png')) ?>?v=<?= e(APP_VERSION) ?>-visual1">
+    <link rel="apple-touch-icon" href="<?= e(asset('assets/img/apple-touch-icon.png')) ?>?v=<?= e(APP_VERSION) ?>-visual1">
+    <link rel="stylesheet" href="<?= e(asset('assets/css/app.css')) ?>?v=<?= e(APP_VERSION) ?>-visual1">
+<link rel="stylesheet" href="<?= e(asset('assets/css/theme-v3.css')) ?>?v=3">
+<script src="<?= e(asset('assets/js/theme-v3.js')) ?>?v=3"></script>
 </head>
 <body>
 <?php if ($user): ?>
@@ -37,7 +39,7 @@ function render_header(string $title, string $section = ''): void
     <aside class="sidebar" id="sidebar">
         <div class="brand-box">
             <a href="dashboard.php" class="brand-mark" aria-label="Salonaria Express">
-                <span class="brand-icon">✂</span>
+                <span class="brand-icon">✂️</span>
                 <span>
                     <strong>Salonaria</strong>
                     <small>Express</small>
@@ -71,7 +73,9 @@ function render_header(string $title, string $section = ''): void
                 <h1><?= e($title) ?></h1>
                 <p><?= e($section ?: $empresa) ?></p>
             </div>
-            <div class="topbar-actions">
+            <div class="topbar-actions"><button type="button" class="bacuri-theme-toggle"
+id="bacuri-theme-toggle" aria-pressed="false"
+aria-label="Alternar tema claro e escuro">☾ Escuro</button>
                 <div class="user-pill">
                     <span><?= e(substr($user['nome'] ?? 'U', 0, 1)) ?></span>
                     <div>
@@ -88,7 +92,9 @@ function render_header(string $title, string $section = ''): void
                 </a>
                 <!-- <a href="logout.php" class="btn btn-light logout-top" data-confirm="Deseja realmente sair do sistema?">🚪 Deslogar</a> -->
             </div>
-        </header>
+        </header><?php if (($user['perfil'] ?? '') === 'demo'): ?>
+<div class="bacuri-demo-notice" role="status">Ambiente demonstrativo · Dados fictícios · Somente consulta</div>
+<?php endif; ?>
 
         <?php foreach (flash_get() as $msg): ?>
             <div class="alert alert-<?= e($msg['type']) ?>"><?= e($msg['message']) ?></div>
@@ -114,7 +120,7 @@ function render_footer(): void
     <a href="logout.php" data-confirm="Deseja realmente sair do sistema?">🚪<span>Sair</span></a>
 </div>
 <?php endif; ?>
-<script src="<?= e(asset('assets/js/app.js')) ?>?v=<?= e(APP_VERSION) ?>"></script>
+<script src="<?= e(asset('assets/js/app.js')) ?>?v=<?= e(APP_VERSION) ?>-visual1"></script>
 </body>
 </html>
 <?php

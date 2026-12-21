@@ -1,0 +1,62 @@
+html[data-bs-theme="dark"] {
+    color-scheme:dark;
+    --bg:#0f172a;
+    --paper:#1e293b;
+    --ink:#e2e8f0;
+    --muted:#b8c7dc;
+    --line:#334155;
+    --shadow:0 8px 24px rgba(0,0,0,.16);
+}
+html[data-bs-theme="dark"] :is(.topbar,.card,.panel,.user-pill,.cash-status-pill) {
+    background:var(--paper);
+    color:var(--ink);
+    border-color:var(--line);
+}
+html[data-bs-theme="dark"] :is(input,select,textarea,.input,.select,.textarea,.btn-light) {
+    background:#172033;
+    color:var(--ink);
+    border-color:var(--line);
+}
+html[data-bs-theme="dark"] :is(th,td) {
+    border-color:var(--line);
+}
+html[data-bs-theme="dark"] :is(thead,tr:hover) {
+    background:#263449;
+}
+
+.bacuri-theme-toggle {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    border:1px solid #94a3b8;
+    border-radius:12px;
+    background:transparent;
+    color:inherit;
+    padding:7px 10px;
+    font-size:13px;
+    cursor:pointer;
+    white-space:nowrap;
+}
+.bacuri-demo-notice {
+    padding:10px 16px;
+    margin:12px 16px;
+    border:1px solid #d97706;
+    border-radius:12px;
+    background:#fffbeb;
+    color:#92400e;
+    font-size:13px;
+}
+html[data-bs-theme="dark"] .bacuri-demo-notice {
+    background:#422006;
+    color:#fde68a;
+}
+@media(max-width:576px) {
+    .bacuri-theme-toggle {padding:7px}
+    .bacuri-theme-label {display:none}
+}
+@media print {
+    .bacuri-theme-toggle,.bacuri-demo-notice {
+        display:none!important;
+    }
+}
