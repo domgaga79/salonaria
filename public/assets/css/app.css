@@ -657,3 +657,9 @@ tr:last-child td { border-bottom:0; }
 .btn-primary { background: linear-gradient(135deg,#be185d,#9d174d); color:#fff; }
 .nav-menu a.active { background:rgba(251,61,140,.20); }
 .login-page { background: radial-gradient(circle at 12% 10%,rgba(251,61,140,.28),transparent 35%),radial-gradient(circle at 86% 14%,rgba(55,213,255,.18),transparent 35%),#070b14; }
+
+/* BACURI-SCROLLBAR-V1 */
+@media screen {
+ html { overflow-y: scroll; }
+ @supports (scrollbar-gutter: stable) { html { overflow-y: auto; scrollbar-gutter: stable; } }
+}
