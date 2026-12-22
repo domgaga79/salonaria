@@ -93,3 +93,26 @@ Capturas reais geradas em homologação isolada, com registros inteiramente fict
 [Execução que gerou as capturas](https://github.com/domgaga79/salonaria/actions/runs/50483243431).
 
 [Execução das telas operacionais](https://github.com/domgaga79/salonaria/actions/runs/50483927648).
+
+
+<!-- BACURI-COPYRIGHT-BEGIN -->
+
+## Direitos autorais e licenciamento
+
+**Copyright (c) 2026 Bacuri Digital - Iuri Abreu Garcia.**
+
+Todos os direitos reservados sobre o codigo
+proprietario de titularidade de seus autores.
+
+O uso comercial do codigo proprietario depende
+de autorizacao expressa ou licenciamento.
+
+Consulte [Direitos autorais](COPYRIGHT.md).
+
+Licencas de terceiros e direitos anteriormente
+concedidos permanecem respeitados.
+
+**Contratacao e demonstracoes:**
+https://bacuridigital.com
+
+<!-- BACURI-COPYRIGHT-END -->
